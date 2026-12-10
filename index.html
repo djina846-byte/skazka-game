@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>По законам сказки - Суд ко Дню Конституции</title>
+    <style>
+        /* Стили в русском народном стиле */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Georgia', 'Times New Roman', serif; background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #8B4513 100%); min-height: 100vh; padding: 20px; color: #2C1810; }
+        .game-container { max-width: 1000px; margin: 0 auto; background: #FFF8DC; border: 8px solid #8B4513; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); padding: 30px; position: relative; overflow: hidden; }
+        .game-header { text-align: center; border-bottom: 4px double #8B4513; padding-bottom: 20px; margin-bottom: 30px; position: relative; }
+        .game-header h1 { font-size: 2.5em; color: #8B0000; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 10px; }
+        .subtitle { font-size: 1.2em; color: #654321; font-style: italic; }
+        .stamps-display { margin-top: 15px; font-size: 1.3em; color: #DAA520; font-weight: bold; background: #8B4513; padding: 10px 20px; border-radius: 10px; display: inline-block; }
+        .screen { display: none; animation: fadeIn 0.5s; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .ornament { text-align: center; font-size: 2em; color: #DAA520; margin: 20px 0; }
+        h2 { color: #8B0000; text-align: center; font-size: 2em; margin-bottom: 20px; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+        h3 { color: #654321; margin: 15px 0 10px 0; }
+        .hero-selection { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 30px 0; }
+        .hero-card { background: linear-gradient(135deg, #FFE4B5 0%, #FFDAB9 100%); border: 3px solid #8B4513; border-radius: 15px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .hero-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0,0,0,0.3); border-color: #DAA520; }
+        .hero-icon { font-size: 4em; margin-bottom: 10px; }
+        .story { font-style: italic; color: #654321; margin: 5px 0; }
+        .violation { color: #8B0000; font-weight: bold; margin-top: 10px; padding: 5px; background: rgba(139,0,0,0.1); border-radius: 5px; }
+        .hero-info { background: #FFE4B5; border: 3px solid #8B4513; border-radius: 15px; padding: 20px; margin-bottom: 30px; text-align: center; }
+        .hero-image-large { font-size: 6em; margin: 10px 0; }
+        .violation-text { margin-top: 15px; padding: 10px; background: rgba(139,0,0,0.1); border-radius: 10px; }
+        .roles-assignment { background: #FFF8DC; border: 2px solid #DAA520; border-radius: 15px; padding: 20px; }
+        .role-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 20px 0; }
+        .role-buttons button { background: linear-gradient(135deg, #DAA520 0%, #B8860B 100%); color: white; border: 2px solid #8B4513; padding: 12px; border-radius: 10px; cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; }
+        .role-buttons button:hover { transform: scale(1.05); box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+        #roles-list { list-style: none; margin: 20px 0; }
+        #roles-list li { background: #FFE4B5; padding: 10px; margin: 5px 0; border-radius: 8px; border-left: 4px solid #DAA520; }
+        .btn-primary { background: linear-gradient(135deg, #8B0000 0%, #B22222 100%); color: white; border: 3px solid #DAA520; padding: 15px 40px; font-size: 1.2em; border-radius: 15px; cursor: pointer; display: block; margin: 20px auto; font-weight: bold; transition: all 0.3s; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 6px 12px rgba(0,0,0,0.4); }
+        .level-description { text-align: center; font-size: 1.1em; color: #654321; margin-bottom: 20px; font-style: italic; }
+        .question-block { background: #FFE4B5; border: 2px solid #8B4513; border-radius: 10px; padding: 15px; margin: 15px 0; }
+        .question-block input, .question-block select { width: 100%; padding: 10px; margin-top: 10px; border: 2px solid #8B4513; border-radius: 8px; font-size: 1em; background: #FFF8DC; }
+        .debate-block { background: #FFE4B5; border: 2px solid #8B4513; border-radius: 10px; padding: 20px; margin: 15px 0; }
+        .constitution-block, .verdict-block { background: #FFE4B5; border: 2px solid #8B4513; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .constitution-block select, .verdict-block select { width: 100%; padding: 12px; margin-top: 10px; border: 2px solid #8B4513; border-radius: 8px; font-size: 1.1em; background: #FFF8DC; }
+        .final-info { background: linear-gradient(135deg, #FFE4B5 0%, #FFDAB9 100%); border: 4px solid #DAA520; border-radius: 20px; padding: 30px; margin: 20px 0; text-align: center; }
+        .verdict-text { font-size: 1.2em; margin: 15px 0; }
+        .stamps-final { font-size: 1.5em; color: #DAA520; font-weight: bold; margin-top: 20px; }
+        .final-message { background: #FFF8DC; border: 2px solid #8B4513; border-radius: 15px; padding: 20px; margin: 20px 0; text-align: center; font-size: 1.1em; line-height: 1.6; }
+        .final-message p { margin: 10px 0; }
+        
+        /* Модальное окно */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.7); display: flex; justify-content: center; align-items: center; z-index: 1000; animation: fadeIn 0.3s; }
+        .modal-content { background: #FFF8DC; border: 4px solid #8B4513; border-radius: 15px; padding: 30px; max-width: 500px; width: 90%; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); }
+        .modal-content h3 { color: #8B0000; margin-bottom: 15px; text-align: center; }
+        .modal-content input { width: 100%; padding: 12px; margin: 15px 0; border: 2px solid #8B4513; border-radius: 8px; font-size: 1.1em; background: #FFE4B5; }
+        .modal-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+        .btn-modal { padding: 12px 30px; border: 2px solid #8B4513; border-radius: 10px; font-size: 1em; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .btn-cancel { background: #D3D3D3; color: #2C1810; }
+        .btn-confirm { background: linear-gradient(135deg, #8B0000 0%, #B22222 100%); color: white; }
+        .btn-confirm:hover { transform: scale(1.05); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); }
+        
+        @media (max-width: 768px) {
+            .game-header h1 { font-size: 1.8em; }
+            .hero-selection { grid-template-columns: 1fr; }
+            .role-buttons { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🏛️ По законам сказки 🏛️</h1>
+            <p class="subtitle">Интерактивная ролевая игра ко Дню Конституции РФ</p>
+            <div class="stamps-display">
+                Печати Справедливости: <span id="stamps-count">0</span>/6
+            </div>
+        </header>
+
+        <!-- Стартовый экран -->
+        <div id="start-screen" class="screen active">
+            <div class="ornament">✦ ✦ ✦</div>
+            <h2>Добро пожаловать в Сказочный Суд!</h2>
+            <p>Сегодня мы разберем дела сказочных героев, которые нарушили права других персонажей.</p>
+            <p><strong>Выберите дело для рассмотрения:</strong></p>
+            
+            <div class="hero-selection">
+                <div class="hero-card" onclick="selectHero('fox')">
+                    <div class="hero-icon">🦊</div>
+                    <h3>Дело №1</h3>
+                    <p><strong>Лиса Патрикеевна</strong></p>
+                    <p class="story">"Заюшкина избушка"</p>
+                    <p class="violation">Нарушение права на жилище</p>
+                </div>
+                
+                <div class="hero-card" onclick="selectHero('wolf')">
+                    <div class="hero-icon">🐺</div>
+                    <h3>Дело №2</h3>
+                    <p><strong>Серый Волк</strong></p>
+                    <p class="story">"Три поросенка"</p>
+                    <p class="violation">Порча имущества, покушение на жилище</p>
+                </div>
+                
+                <div class="hero-card" onclick="selectHero('shapoklyak')">
+                    <div class="hero-icon">👵</div>
+                    <h3>Дело №3</h3>
+                    <p><strong>Старуха Шапокляк</strong></p>
+                    <p class="story">"Чебурашка и Крокодил Гена"</p>
+                    <p class="violation">Хулиганство, клевета, порча имущества</p>
+                </div>
+            </div>
+            <div class="ornament">✦ ✦ ✦</div>
+        </div>
+
+        <!-- Экран распределения ролей -->
+        <div id="roles-screen" class="screen">
+            <h2>Распределение ролей</h2>
+            <div class="hero-info">
+                <div class="hero-image-large" id="hero-image">🦊</div>
+                <h3 id="hero-name">Лиса Патрикеевна</h3>
+                <p class="story" id="hero-story">"Заюшкина избушка"</p>
+                <p id="hero-description">Лиса хитростью заняла лубяную избушку Зайца, выгнав его на улицу.</p>
+                <p class="violation-text"><strong>Нарушение:</strong> <span id="hero-violation">Право на жилище</span></p>
+            </div>
+            
+            <div class="roles-assignment">
+                <h3>Назначьте участников на роли:</h3>
+                <div class="role-buttons">
+                    <button onclick="assignRole('judge')">⚖️ Судья</button>
+                    <button onclick="assignRole('prosecutor')">📢 Прокурор</button>
+                    <button onclick="assignRole('lawyer')">🛡️ Адвокат</button>
+                    <button onclick="assignRole('witnesses')">👀 Свидетели</button>
+                    <button onclick="assignRole('jury')">🗳️ Присяжные</button>
+                </div>
+                <ul id="roles-list"></ul>
+                <button id="start-trial-btn" class="btn-primary" onclick="startTrial()" style="display:none;">
+                    Начать судебное заседание
+                </button>
+            </div>
+        </div>
+
+        <!-- Уровень 1: Знатоки Закона -->
+        <div id="level1-screen" class="screen">
+            <h2>Уровень 1: Знатоки Закона</h2>
+            <p class="level-description">Ответьте на вопросы о базовых правах</p>
+            
+            <div class="question-block">
+                <p><strong>Вопрос 1:</strong> Как называется главный закон нашей страны?</p>
+                <input type="text" id="q1-answer" placeholder="Введите ответ">
+            </div>
+            
+            <div class="question-block">
+                <p><strong>Вопрос 2:</strong> Имеет ли человек (или заяц) право на свой дом?</p>
+                <input type="text" id="q2-answer" placeholder="Да или Нет">
+            </div>
+            
+            <div class="question-block">
+                <p><strong>Вопрос 3:</strong> Можно ли отбирать чужие вещи силой?</p>
+                <input type="text" id="q3-answer" placeholder="Да или Нет">
+            </div>
+            
+            <button class="btn-primary" onclick="checkLevel1()">Проверить ответы</button>
+        </div>
+
+        <!-- Уровень 2: Сбор Улик -->
+        <div id="level2-screen" class="screen">
+            <h2>Уровень 2: Сбор Улик</h2>
+            <p class="level-description">Найдите в сказке факты нарушения прав</p>
+            <div id="level2-questions"></div>
+            <button class="btn-primary" onclick="checkLevel2()">Проверить улики</button>
+        </div>
+
+        <!-- Уровень 3: Юридический Перевод -->
+        <div id="level3-screen" class="screen">
+            <h2>Уровень 3: Юридический Перевод</h2>
+            <p class="level-description">Переведите сказочные события на язык закона</p>
+            <div id="level3-questions"></div>
+            <button class="btn-primary" onclick="checkLevel3()">Проверить перевод</button>
+        </div>
+
+        <!-- Уровень 4: Дебаты -->
+        <div id="level4-screen" class="screen">
+            <h2>Уровень 4: Дебаты</h2>
+            <p class="level-description">Прокурор и Адвокат произносят речи</p>
+            <div class="debate-block">
+                <h3>📢 Речь Прокурора:</h3>
+                <p id="prosecutor-speech"></p>
+            </div>
+            <div class="debate-block">
+                <h3>🛡️ Речь Адвоката:</h3>
+                <p id="defense-speech"></p>
+            </div>
+            <button class="btn-primary" onclick="showDebate()">Завершить дебаты</button>
+        </div>
+
+        <!-- Уровень 5: Кодекс Чести -->
+        <div id="level5-screen" class="screen">
+            <h2>Уровень 5: Кодекс Чести</h2>
+            <p class="level-description">Найдите связь с Конституцией РФ</p>
+            <div class="constitution-block">
+                <p><strong>Действие героя:</strong></p>
+                <p id="level5-action"></p>
+                <p><strong>Выберите соответствующую статью Конституции:</strong></p>
+                <select id="article-select">
+                    <option value="">-- Выберите статью --</option>
+                    <option value="Статья 25: Жилище неприкосновенно">Статья 25: Жилище неприкосновенно</option>
+                    <option value="Статья 35: Право частной собственности охраняется законом">Статья 35: Право частной собственности охраняется законом</option>
+                    <option value="Статья 23: Право на неприкосновенность частной жизни, честь и достоинство">Статья 23: Право на неприкосновенность частной жизни, честь и достоинство</option>
+                </select>
+            </div>
+            <button class="btn-primary" onclick="checkLevel5()">Проверить</button>
+        </div>
+
+        <!-- Уровень 6: Приговор -->
+        <div id="level6-screen" class="screen">
+            <h2>Уровень 6: Вынесение Приговора</h2>
+            <p class="level-description">Присяжные совещаются и выносят справедливый приговор</p>
+            <div class="verdict-block">
+                <p><strong>Выберите справедливое наказание:</strong></p>
+                <select id="verdict-select">
+                    <option value="">-- Выберите приговор --</option>
+                    <option value="Посадить в темницу навсегда">Посадить в темницу навсегда</option>
+                    <option value="Оштрафовать морковкой">Оштрафовать морковкой</option>
+                    <option id="correct-verdict-option">Исправительные работы: помочь пострадавшему</option>
+                </select>
+            </div>
+            <button class="btn-primary" onclick="makeVerdict()">Вынести приговор</button>
+        </div>
+
+        <!-- Финальный экран -->
+        <div id="final-screen" class="screen">
+            <div class="ornament">✦ ✦ ✦</div>
+            <h2>🏆 Суд окончен! 🏆</h2>
+            <div class="final-info">
+                <div class="hero-image-large" id="final-hero-image">🦊</div>
+                <h3 id="final-hero-name">Лиса Патрикеевна</h3>
+                <p class="verdict-text"><strong>Приговор:</strong></p>
+                <p id="final-verdict"></p>
+                <p class="stamps-final">Получено печатей: <span id="final-stamps">6</span>/6</p>
+            </div>
+            <div class="final-message">
+                <p>Мы увидели, что хитрость и сила не дают права нарушать законы.</p>
+                <p>Конституция защищает каждого — и слабого зайца, и трудолюбивого поросенка, и веселого Чебурашку.</p>
+                <p><strong>Помните: свобода одного человека заканчивается там, где начинается свобода другого.</strong></p>
+            </div>
+            <button class="btn-primary" onclick="restartGame()">Начать новое дело</button>
+            <div class="ornament">✦ ✦ ✦</div>
+        </div>
+    </div>
+
+    <script>
+        // Данные игры
+        const gameData = {
+            heroes: {
+                fox: {
+                    name: "Лиса Патрикеевна",
+                    story: "Заюшкина избушка",
+                    image: "🦊",
+                    description: "Лиса хитростью заняла лубяную избушку Зайца, выгнав его на улицу.",
+                    violation: "Нарушение права на жилище, мошенничество",
+                    constitution: "Статья 25: Жилище неприкосновенно",
+                    questions: {
+                        level2: [
+                            { text: "Что сделала Лиса?", answer: "выгнала зайца" },
+                            { text: "Каким способом Лиса попала в избушку?", answer: "хитростью" }
+                        ],
+                        level3: [
+                            { term: "Выгнала на улицу", legal: "Лишение права на жилище" },
+                            { term: "Попросилась погреться, а потом выгнала", legal: "Мошенничество" }
+                        ],
+                        level4: {
+                            prosecutor: "Лиса обманом завладела жилищем Зайца, лишив его крова. Это грубое нарушение права на жилище!",
+                            defense: "Лисе было холодно, она не знала законов, она раскаялась и готова помочь Зайцу!"
+                        },
+                        level5: {
+                            action: "Лиса выгнала Зайца из избушки",
+                            article: "Статья 25: Жилище неприкосновенно"
+                        },
+                        level6: {
+                            punishment: "Лиса должна помочь Зайцу построить новую избушку и жить рядом как добрый сосед"
+                        }
+                    }
+                },
+                wolf: {
+                    name: "Серый Волк",
+                    story: "Три поросенка",
+                    image: "🐺",
+                    description: "Волк пытался проникнуть в жилище поросят, разрушив их домики.",
+                    violation: "Покушение на неприкосновенность жилища, порча имущества",
+                    constitution: "Статья 35: Право частной собственности охраняется законом",
+                    questions: {
+                        level2: [
+                            { text: "Что разрушил Волк?", answer: "домики" },
+                            { text: "Куда он хотел проникнуть?", answer: "в жилище поросят" }
+                        ],
+                        level3: [
+                            { term: "Разрушил домик из соломы", legal: "Умышленная порча имущества" },
+                            { term: "Пытался проникнуть в дом", legal: "Покушение на неприкосновенность жилища" }
+                        ],
+                        level4: {
+                            prosecutor: "Волк уничтожил собственность поросят, угрожая их жизни и здоровью!",
+                            defense: "Волк просто хотел пообщаться, его неправильно поняли из-за внешности!"
+                        },
+                        level5: {
+                            action: "Волк разрушил домики поросят",
+                            article: "Статья 35: Право частной собственности охраняется законом"
+                        },
+                        level6: {
+                            punishment: "Волк должен восстановить все домики поросят и помогать им в строительстве"
+                        }
+                    }
+                },
+                shapoklyak: {
+                    name: "Старуха Шапокляк",
+                    story: "Чебурашка и Крокодил Гена",
+                    image: "👵",
+                    description: "Шапокляк совершала хулиганство, порчу имущества, клевету, мешала строительству Дома Дружбы.",
+                    violation: "Хулиганство, порча имущества, клевета",
+                    constitution: "Статья 23: Право на неприкосновенность частной жизни, честь и достоинство",
+                    questions: {
+                        level2: [
+                            { text: "Что подпиливала Шапокляк?", answer: "стулья" },
+                            { text: "Чему мешала Шапокляк?", answer: "строительству" }
+                        ],
+                        level3: [
+                            { term: "Подпиливала стулья", legal: "Порча имущества" },
+                            { term: "Распускала слухи", legal: "Клевета" },
+                            { term: "Мешала строить Дом Дружбы", legal: "Воспрепятствование общественной деятельности" }
+                        ],
+                        level4: {
+                            prosecutor: "Шапокляк совершала мелкие хулиганства, портила имущество, клеветала на честных граждан!",
+                            defense: "Шапокляк просто хотела внимания, она одинока, она готова исправиться!"
+                        },
+                        level5: {
+                            action: "Шапокляк клевещет и портит имущество",
+                            article: "Статья 23: Право на неприкосновенность частной жизни, честь и достоинство"
+                        },
+                        level6: {
+                            punishment: "Шапокляк должна помочь Гене и Чебурашке строить Дом Дружбы и публично извиниться"
+                        }
+                    }
+                }
+            }
+        };
+
+        // Состояние игры
+        let gameState = {
+            currentScreen: 'start',
+            selectedHero: null,
+            roles: {},
+            stamps: 0,
+            currentLevel: 1
+        };
+
+        // Инициализация игры
+        document.addEventListener('DOMContentLoaded', function() {
+            showScreen('start');
+        });
+
+        // Показ экрана
+        function showScreen(screenName) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenName + '-screen').classList.add('active');
+            gameState.currentScreen = screenName;
+        }
+
+        // Выбор героя
+        function selectHero(heroKey) {
+            gameState.selectedHero = heroKey;
+            const hero = gameData.heroes[heroKey];
+            
+            document.getElementById('hero-name').textContent = hero.name;
+            document.getElementById('hero-story').textContent = hero.story;
+            document.getElementById('hero-image').textContent = hero.image;
+            document.getElementById('hero-description').textContent = hero.description;
+            document.getElementById('hero-violation').textContent = hero.violation;
+            
+            showScreen('roles');
+        }
+
+        // Распределение ролей - ИСПРАВЛЕННАЯ ВЕРСИЯ
+        function assignRole(role) {
+            const roleNames = {
+                judge: '⚖️ Судья',
+                prosecutor: '📢 Прокурор',
+                lawyer: '🛡️ Адвокат',
+                witnesses: '👀 Свидетели',
+                jury: '🗳️ Присяжные'
+            };
+            
+            // Создаем модальное окно
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <h3>Назначение роли</h3>
+                    <p>Введите имя игрока для роли <strong>${roleNames[role]}</strong>:</p>
+                    <input type="text" id="player-name-input" placeholder="Имя игрока" autofocus>
+                    <div class="modal-buttons">
+                        <button class="btn-modal btn-cancel">Отмена</button>
+                        <button class="btn-modal btn-confirm">Назначить</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            const input = document.getElementById('player-name-input');
+            const btnConfirm = modal.querySelector('.btn-confirm');
+            const btnCancel = modal.querySelector('.btn-cancel');
+            
+            // Фокус на поле ввода
+            setTimeout(() => input.focus(), 100);
+            
+            // Обработка Enter
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    confirmRole();
+                }
+            });
+            
+            btnConfirm.addEventListener('click', confirmRole);
+            btnCancel.addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+            
+            function confirmRole() {
+                const playerName = input.value.trim();
+                if (playerName) {
+                    gameState.roles[role] = playerName;
+                    updateRolesDisplay();
+                    document.body.removeChild(modal);
+                } else {
+                    alert('Пожалуйста, введите имя игрока');
+                    input.focus();
+                }
+            }
+        }
+
+        function updateRolesDisplay() {
+            const rolesList = document.getElementById('roles-list');
+            rolesList.innerHTML = '';
+            
+            const roleNames = {
+                judge: '⚖️ Судья',
+                prosecutor: '📢 Прокурор',
+                lawyer: '🛡️ Адвокат',
+                witnesses: '👀 Свидетели',
+                jury: '🗳️ Присяжные'
+            };
+            
+            for (let role in gameState.roles) {
+                const li = document.createElement('li');
+                li.textContent = `${roleNames[role]}: ${gameState.roles[role]}`;
+                rolesList.appendChild(li);
+            }
+            
+            // Показываем кнопку "Начать" если назначено минимум 3 роли
+            if (Object.keys(gameState.roles).length >= 3) {
+                document.getElementById('start-trial-btn').style.display = 'block';
+            }
+        }
+
+        // Начать суд
+        function startTrial() {
+            gameState.currentLevel = 1;
+            gameState.stamps = 0;
+            updateStamps();
+            initializeLevel2Questions();
+            showScreen('level1');
+        }
+
+        // Обновление количества печатей
+        function updateStamps() {
+            document.getElementById('stamps-count').textContent = gameState.stamps;
+        }
+
+        // Инициализация вопросов уровня 2
+        function initializeLevel2Questions() {
+            const hero = gameData.heroes[gameState.selectedHero || 'fox'];
+            const questions = hero.questions.level2;
+            const container = document.getElementById('level2-questions');
+            
+            container.innerHTML = '';
+            questions.forEach((q, index) => {
+                const div = document.createElement('div');
+                div.className = 'question-block';
+                div.innerHTML = `
+                    <p><strong>Вопрос ${index + 1}:</strong> ${q.text}</p>
+                    <input type="text" id="l2-q${index + 1}-answer" placeholder="Введите ответ">
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Инициализация вопросов уровня 3
+        function initializeLevel3Questions() {
+            const hero = gameData.heroes[gameState.selectedHero || 'fox'];
+            const questions = hero.questions.level3;
+            const container = document.getElementById('level3-questions');
+            
+            container.innerHTML = '';
+            questions.forEach((q, index) => {
+                const div = document.createElement('div');
+                div.className = 'question-block';
+                div.innerHTML = `
+                    <p><strong>${q.term}</strong></p>
+                    <select id="l3-q${index + 1}-answer">
+                        <option value="">-- Выберите юридический термин --</option>
+                        <option value="Лишение права на жилище">Лишение права на жилище</option>
+                        <option value="Мошенничество">Мошенничество</option>
+                        <option value="Умышленная порча имущества">Умышленная порча имущества</option>
+                        <option value="Покушение на неприкосновенность жилища">Покушение на неприкосновенность жилища</option>
+                        <option value="Порча имущества">Порча имущества</option>
+                        <option value="Клевета">Клевета</option>
+                        <option value="Воспрепятствование общественной деятельности">Воспрепятствование общественной деятельности</option>
+                    </select>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Инициализация действия уровня 5
+        function initializeLevel5Action() {
+            const hero = gameData.heroes[gameState.selectedHero || 'fox'];
+            document.getElementById('level5-action').textContent = hero.questions.level5.action;
+        }
+
+        // Инициализация вариантов приговора
+        function initializeVerdictOptions() {
+            const hero = gameData.heroes[gameState.selectedHero || 'fox'];
+            const correctOption = document.getElementById('correct-verdict-option');
+            correctOption.value = hero.questions.level6.punishment;
+            correctOption.textContent = hero.questions.level6.punishment;
+        }
+
+        // Уровень 1: Знатоки Закона
+        function checkLevel1() {
+            const answers = [
+                document.getElementById('q1-answer').value.toLowerCase(),
+                document.getElementById('q2-answer').value.toLowerCase(),
+                document.getElementById('q3-answer').value.toLowerCase()
+            ];
+            
+            const correctAnswers = ['конституция', 'да', 'нет'];
+            let correct = 0;
+            
+            answers.forEach((answer, index) => {
+                if (answer.includes(correctAnswers[index])) {
+                    correct++;
+                }
+            });
+            
+            if (correct >= 2) {
+                gameState.stamps++;
+                updateStamps();
+                initializeLevel2Questions();
+                showScreen('level2');
+            } else {
+                alert('❌ Попробуйте еще раз! Правильные ответы: Конституция, Да, Нет');
+            }
+        }
+
+        // Уровень 2: Сбор Улик
+        function checkLevel2() {
+            const hero = gameData.heroes[gameState.selectedHero];
+            const questions = hero.questions.level2;
+            
+            let correct = 0;
+            questions.forEach((q, index) => {
+                const answer = document.getElementById(`l2-q${index + 1}-answer`).value.toLowerCase();
+                if (answer.includes(q.answer)) {
+                    correct++;
+                }
+            });
+            
+            if (correct >= 1) {
+                gameState.stamps++;
+                updateStamps();
+                initializeLevel3Questions();
+                showScreen('level3');
+            } else {
+                alert('❌ Найдите больше улик в тексте сказки!');
+            }
+        }
+
+        // Уровень 3: Юридический Перевод
+        function checkLevel3() {
+            const hero = gameData.heroes[gameState.selectedHero];
+            const questions = hero.questions.level3;
+            
+            let correct = 0;
+            questions.forEach((q, index) => {
+                const answer = document.getElementById(`l3-q${index + 1}-answer`).value;
+                if (answer === q.legal) {
+                    correct++;
+                }
+            });
+            
+            if (correct >= Math.ceil(questions.length / 2)) {
+                gameState.stamps++;
+                updateStamps();
+                showDebate();
+            } else {
+                alert('❌ Попробуйте еще раз! Внимательно соотнесите действия с юридическими терминами.');
+            }
+        }
+
+        // Уровень 4: Дебаты
+        function showDebate() {
+            const hero = gameData.heroes[gameState.selectedHero];
+            document.getElementById('prosecutor-speech').textContent = hero.questions.level4.prosecutor;
+            document.getElementById('defense-speech').textContent = hero.questions.level4.defense;
+            
+            gameState.stamps++;
+            updateStamps();
+            initializeLevel5Action();
+            showScreen('level5');
+        }
+
+        // Уровень 5: Кодекс Чести
+        function checkLevel5() {
+            const hero = gameData.heroes[gameState.selectedHero];
+            const selectedArticle = document.getElementById('article-select').value;
+            
+            if (selectedArticle === hero.questions.level5.article) {
+                gameState.stamps++;
+                updateStamps();
+                initializeVerdictOptions();
+                showScreen('level6');
+            } else {
+                alert('❌ Неправильно! Попробуйте еще раз.');
+            }
+        }
+
+        // Уровень 6: Приговор
+        function makeVerdict() {
+            const hero = gameData.heroes[gameState.selectedHero];
+            const verdict = document.getElementById('verdict-select').value;
+            
+            gameState.stamps++;
+            updateStamps();
+            
+            document.getElementById('final-hero-name').textContent = hero.name;
+            document.getElementById('final-hero-image').textContent = hero.image;
+            document.getElementById('final-verdict').textContent = verdict;
+            document.getElementById('final-stamps').textContent = gameState.stamps;
+            
+            showScreen('final');
+        }
+
+        // Начать заново
+        function restartGame() {
+            gameState = {
+                currentScreen: 'start',
+                selectedHero: null,
+                roles: {},
+                stamps: 0,
+                currentLevel: 1
+            };
+            
+            // Очистка полей
+            document.querySelectorAll('input[type="text"]').forEach(input => input.value = '');
+            document.getElementById('roles-list').innerHTML = '';
+            document.getElementById('start-trial-btn').style.display = 'none';
+            
+            showScreen('start');
+        }
+    </script>
+</body>
+</html>
